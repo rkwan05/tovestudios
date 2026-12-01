@@ -131,17 +131,18 @@ legend{font-size:15px;font-weight:400;padding:0;margin-bottom:8px}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .total .n{font-family:"Bodoni Moda",serif;font-size:clamp(48px,6vw,64px);line-height:1;font-variant-numeric:lining-nums}
 .msg{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;font:300 14px/1.6 Jost,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:260px;overflow:auto}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
 .tile{position:relative;display:grid;align-content:end;min-height:300px;padding:28px;text-decoration:none;color:#1F1C19;overflow:hidden}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .tile:hover img{transform:scale(1.03)}
 .tile div{position:relative;background:#FBF8F3;padding:20px 22px;max-width:26em}
 .tile p{font-size:15px;color:#5E574F;margin-top:6px}
-.wed{background:var(--blush)}
+.whero.tint>img{mix-blend-mode:multiply}
+.wed{background:var(--bg)}
 .whero{position:relative;min-height:min(76vh,640px);display:grid;align-items:end;padding:max(4vw,16px)}
 .whero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .whero::after{content:"";position:absolute;inset:clamp(12px,2vw,28px);border:1px solid rgba(31,28,25,.3);pointer-events:none}
-.whero.fit{background:#ECE6D7}
+.whero.fit{background:var(--linen)}
 .whero.fit>img{left:auto;right:0;width:auto;max-width:none;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
 .wcap{position:relative;z-index:1;background:#FBF8F3;color:#1F1C19;padding:clamp(24px,3.4vw,44px);max-width:620px}
 .wcap .lede{color:#5E574F}
@@ -300,7 +301,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 .cbx{width:64px;height:76px;background:#151413;position:relative}
 .cbx::after{content:"";position:absolute;left:40%;width:20%;top:30%;bottom:0;background:#F6F1E8;box-shadow:inset 0 -4px 0 #C9B48A}
 .strip em{padding:0 1.2cqw;overflow-wrap:anywhere}
-@media(max-width:899px){.cards{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses div:nth-child(3){padding-left:0;border-left:0}.uses div{border-top:1px solid var(--rule)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.tile{min-height:260px;padding:16px}.tile div{padding:14px 16px}.tile h3{font-size:20px}.tile p{font-size:14px}.cards{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses div:nth-child(3){padding-left:0;border-left:0}.uses div{border-top:1px solid var(--rule)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero-top,.inbox,.ogrid,.offer,.enq,.chero,.more{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "ctl" "card"}.krow summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}.kn{grid-column:1/-1}.kt{grid-column:1/-1;justify-content:space-between}.kbl{grid-template-columns:minmax(0,1fr);gap:16px}.kbody{padding-left:0}.offer.flip>.pic{order:0}.price{justify-self:start;text-align:left}.nav .wrap{justify-content:center}.links{justify-content:center}.list li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:600px){body{font-size:16px}.print .by{display:none}.print .dsc{display:none}.fields{grid-template-columns:minmax(0,1fr)}.uses,.steps{grid-template-columns:minmax(0,1fr)}.uses div,.uses div+div{padding-left:0;border-left:0}.fgrid{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 10px;font-size:15px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-size:14px}.whero{min-height:auto;padding-top:56vw}.whero.fit>img{left:0;width:100%;top:0;bottom:auto;height:72vw;object-fit:cover;object-position:var(--pp,50% 40%);-webkit-mask-image:none;mask-image:none}}
 @media(prefers-reduced-motion:reduce){.print .ph img,.tile img{transition:none}}
@@ -456,8 +457,9 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 
 <div class="band">
 <div class="wrap more">
-<a class="tile" href="#weddings"><img src="img/white.jpg" alt="" style="object-position:40% 35%"><div><h3>Weddings &amp; bridal</h3><p>Bridesmaid boxes, couple’s gifts and favours.</p></div></a>
-<a class="tile" href="#corporate"><img src="img/red.jpg" alt="" style="object-position:50% 30%"><div><h3>Corporate gifts</h3><p>Gifts sealed with your company’s name.</p></div></a>
+<a class="tile" href="#custom"><img src="img/lily.jpg" alt="" style="object-position:50% 38%"><div><h3>Custom kit</h3><p>Your own teas and botanicals.</p></div></a>
+<a class="tile" href="#weddings"><img src="img/white.jpg" alt="" style="object-position:40% 35%"><div><h3>Weddings &amp; bridal</h3><p>Bridesmaid boxes, gifts and favours.</p></div></a>
+<a class="tile" href="#corporate"><img src="img/red.jpg" alt="" style="object-position:50% 30%"><div><h3>Corporate gifts</h3><p>Sealed with your company’s name.</p></div></a>
 </div>
 </div>
 </section>
@@ -495,7 +497,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <div class="pic">
 <div class="drawn black" role="img" aria-label="A black box sealed with a white strip reading For Amara and Theo, Love is brewing">
 <div class="lid"></div><div class="fr"></div>
-<div class="strip framed" style="background:#FFFFFF;--sp:#FFFFFF"><small>FOR</small><em>Amara &amp;<br>Theo</em><hr><span class="edge"></span><span class="fm">Love is brewing</span><span class="bnd" style="background:#D8909C"></span></div>
+<div class="strip framed" style="background:#FFFFFF;--sp:#FFFFFF"><small>FOR</small><em>Amara &amp;<br>Theo</em><hr><span class="edge"></span><span class="fm">Love is brewing</span><span class="bnd" style="background:#C9B48A"></span></div>
 </div>
 </div>
 <div>
@@ -565,7 +567,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 
 <!-- ============ CORPORATE ============ -->
 <section class="page" data-page="corporate" hidden>
-<div class="whero fit" style="background:#F0EDE4;--pp:50% 30%">
+<div class="whero fit tint" style="background:var(--linen);--pp:50% 30%">
 <img src="img/red.jpg" alt="Soft-focus red flower">
 <div class="wcap">
 <h1>Corporate gifts &amp; events</h1>
