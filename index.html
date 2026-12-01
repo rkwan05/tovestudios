@@ -159,17 +159,23 @@ legend{font-size:15px;font-weight:400;padding:0;margin-bottom:8px}
 .ivory .fr{background:#E6DDD2;box-shadow:inset 0 0 0 1px #E2D8CC}
 .black .lid{background:#151413;box-shadow:0 5cqw 7cqw -4.6cqw rgba(20,19,18,.6)}
 .black .fr{background:#0C0B0A}
-.rib{position:absolute;top:0;bottom:0;left:22%;width:5.5%;background:linear-gradient(90deg,#E2AAB3,#F2CDD2 50%,#E2AAB3)}
-.bow{position:absolute;left:24.75%;top:30%;width:0;height:0}
-.bow i{position:absolute;width:10cqw;height:6cqw;border:1.5cqw solid #EBBBC2;border-radius:50%;top:-3cqw}
-.bow i:nth-of-type(1){right:.6cqw;transform:rotate(-16deg)}
-.bow i:nth-of-type(2){left:.6cqw;transform:rotate(16deg)}
-.bow s{position:absolute;width:1.8cqw;height:10cqw;background:#E7B2BA;top:0}
-.bow s:nth-of-type(1){left:-2.6cqw;transform:rotate(18deg)}
-.bow s:nth-of-type(2){left:.8cqw;transform:rotate(-18deg)}
-.bow b{position:absolute;width:3.4cqw;height:3.4cqw;left:-1.7cqw;top:-1.7cqw;background:#DFA2AC;border-radius:30%}
+.rib{position:absolute;top:0;bottom:0;left:21%;width:7.5%;background:linear-gradient(90deg,#F4EFE5 0 .4cqw,transparent .4cqw calc(100% - .4cqw),#F4EFE5 0),radial-gradient(circle,#F4EFE5 0 .55cqw,rgba(244,239,229,.5) .6cqw .75cqw,transparent .8cqw) 50% 0/3.4cqw 2.6cqw,radial-gradient(circle,#F4EFE5 0 .28cqw,transparent .33cqw) calc(50% + 1.7cqw) 1.3cqw/3.4cqw 2.6cqw,repeating-linear-gradient(45deg,rgba(244,239,229,.5) 0 .12cqw,transparent .12cqw .55cqw),repeating-linear-gradient(-45deg,rgba(244,239,229,.5) 0 .12cqw,transparent .12cqw .55cqw),rgba(244,239,229,.16)}
+.rib::before,.rib::after{content:"";position:absolute;top:0;bottom:0;width:.6cqw;background:radial-gradient(circle at var(--sx) 50%,#F4EFE5 0 .55cqw,transparent .6cqw) 0 0/.6cqw 1.2cqw repeat-y}
+.rib::before{left:-.6cqw;--sx:100%}
+.rib::after{right:-.6cqw;--sx:0%}
+.bow{position:absolute;left:24.75%;top:30%;width:0;height:0;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.45))}
+.bow i{position:absolute;width:11cqw;height:7cqw;top:-3.5cqw;border-radius:50%;background:radial-gradient(ellipse closest-side,transparent 47%,#F4EFE5 48% 53%,transparent 54% 92%,#F4EFE5 93% 99%,transparent 100%),radial-gradient(circle,#F4EFE5 0 .45cqw,transparent .5cqw) 0 0/2.2cqw 1.8cqw,repeating-linear-gradient(45deg,rgba(244,239,229,.55) 0 .12cqw,transparent .12cqw .5cqw),repeating-linear-gradient(-45deg,rgba(244,239,229,.55) 0 .12cqw,transparent .12cqw .5cqw),rgba(244,239,229,.25);-webkit-mask-image:radial-gradient(ellipse closest-side,transparent 47%,#000 48% 99%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,transparent 47%,#000 48% 99%,transparent 100%)}
+.bow i:nth-of-type(1){right:.4cqw;transform:rotate(-14deg)}
+.bow i:nth-of-type(2){left:.4cqw;transform:rotate(14deg)}
+.bow s{position:absolute;width:2.8cqw;height:12cqw;top:0;background:linear-gradient(90deg,#F4EFE5 0 .3cqw,transparent .3cqw calc(100% - .3cqw),#F4EFE5 0),radial-gradient(circle,#F4EFE5 0 .45cqw,transparent .5cqw) 0 0/2.2cqw 1.8cqw,repeating-linear-gradient(45deg,rgba(244,239,229,.55) 0 .12cqw,transparent .12cqw .5cqw),repeating-linear-gradient(-45deg,rgba(244,239,229,.55) 0 .12cqw,transparent .12cqw .5cqw),rgba(244,239,229,.25);clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%)}
+.bow s:nth-of-type(1){left:-3.6cqw;transform:rotate(20deg);transform-origin:50% 0}
+.bow s:nth-of-type(2){left:.8cqw;transform:rotate(-20deg);transform-origin:50% 0}
+.bow b{position:absolute;width:3.4cqw;height:3.4cqw;left:-1.7cqw;top:-1.7cqw;background:#F4EFE5;border-radius:30%;box-shadow:inset 0 0 0 .3cqw #E6DFD2}
 .breath{position:absolute;left:28%;top:20%;width:10cqw;height:8cqw;background:radial-gradient(circle at 20% 30%,#fff 0 .7cqw,transparent .8cqw),radial-gradient(circle at 45% 15%,#fff 0 .6cqw,transparent .7cqw),radial-gradient(circle at 60% 40%,#fff 0 .8cqw,transparent .9cqw),radial-gradient(circle at 35% 55%,#fff 0 .6cqw,transparent .7cqw),radial-gradient(circle at 75% 20%,#fff 0 .5cqw,transparent .6cqw);filter:drop-shadow(0 0 .3cqw rgba(0,0,0,.18))}
-.strip{position:absolute;left:42%;width:16%;top:40%;bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:3cqw;text-align:center;color:#1F1C19}
+.breath::before,.breath::after{content:"";position:absolute;left:38%;top:48%;width:.25cqw;height:6.5cqw;background:#8E9C7C;transform-origin:50% 0}
+.breath::before{transform:rotate(52deg)}
+.breath::after{transform:rotate(68deg);height:5.5cqw}
+.strip{position:absolute;right:8%;width:16%;top:40%;bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:3cqw;text-align:center;color:#1F1C19}
 .strip.framed{box-shadow:inset 0 0 0 .5cqw var(--sp),inset 0 0 0 .7cqw #C9B48A}
 .strip small{font-size:1.7cqw;letter-spacing:.4em;margin-right:-.4em;font-weight:400}
 .strip em{font-family:"Bodoni Moda",serif;font-size:3.6cqw;line-height:1.1;margin-top:1.6cqw}
@@ -457,12 +463,11 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <div class="wrap">
 <div class="offer">
 <div class="pic">
-<div class="drawn ivory" role="img" aria-label="An ivory box tied with blush ribbon, sealed with a strip reading For Sarah">
+<div class="drawn black" role="img" aria-label="A black box tied with ivory lace ribbon, sealed with a strip reading For Sarah">
 <div class="lid"></div><div class="fr"></div>
 <div class="rib"></div>
-<div class="breath"></div>
 <div class="bow"><s></s><s></s><i></i><i></i><b></b></div>
-<div class="strip framed" style="background:#F4E4DF;--sp:#F4E4DF"><small>FOR</small><em>Sarah</em><hr><span class="edge"></span><span class="fm">Will you be my bridesmaid?</span><span class="bnd" style="background:#D8909C"></span></div>
+<div class="strip framed" style="background:#FBF8F3;--sp:#FBF8F3"><small>FOR</small><em>Sarah</em><hr><span class="edge"></span><span class="fm">Will you be my bridesmaid?</span><span class="bnd" style="background:#C9B48A"></span></div>
 </div>
 </div>
 <div>
