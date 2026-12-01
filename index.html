@@ -252,7 +252,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 .clean li,.dash li{padding:12px 0;border-bottom:1px solid var(--rule)}
 .clean li{font-family:"Bodoni Moda",serif;font-style:italic;font-size:22px;line-height:1.3}
 .krow{border-bottom:1px solid var(--rule)}
-.krow summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) 15em;gap:24px;align-items:center;padding:22px 0;cursor:pointer}
+.krow summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;cursor:pointer}
 .krow summary::-webkit-details-marker{display:none}
 .kn{display:flex;gap:16px;align-items:center}
 .kb{width:6px;align-self:stretch;min-height:30px;flex:none}
@@ -266,9 +266,9 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 .tog::after{content:"+";font-size:20px;line-height:1;width:20px;text-align:center}
 .krow[open] .tog::after{content:"−"}
 .krow summary:hover .tog{color:var(--mute)}
-.kbody{display:grid;gap:18px;padding:0 0 28px 22px}
+.kbody{display:grid;gap:14px;padding:0 0 26px 22px}
 .kbl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.kbl i{font-family:"Bodoni Moda",serif;font-size:19px;display:block;line-height:1.2;margin-bottom:4px}
+.kbl i{font-family:"Bodoni Moda",serif;font-size:19px;display:block;line-height:1.2;margin-bottom:2px}
 .kbl span{font-size:15px;color:var(--mute);line-height:1.5}
 .kst{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
 .kst span{white-space:nowrap}
@@ -659,9 +659,9 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <script>
 {
 const K=[
-{id:'arise',name:'Arise and Shine',img:'img/arise.jpg',pos:'50% 35%',col:'#D9893E',line:'Black teas, citrus and ginger',bases:['Assam black tea','Earl Grey'],bots:['Orange peel','Ginger','Lemongrass'],caf:'Yes',tag:'Contains caffeine',blends:[['Sunrise','2 tsp Assam · ½ tsp orange peel · a pinch of ginger'],['Bright Earl Grey','2 tsp Earl Grey · ½ tsp lemongrass'],['Half and half','1 tsp of each tea · a little orange peel']],steep:[['Assam','Boiling · 3–5 min'],['Earl Grey','Boiling · 3–4 min']],note:''},
-{id:'eden',name:'Garden of Eden',img:'img/eden.jpg',pos:'50% 40%',col:'#D8909C',line:'Jasmine, chamomile and florals',bases:['Jasmine green tea','Chamomile'],bots:['Rose','Lavandin','Hibiscus'],caf:'Some (jasmine green)',tag:'Some caffeine',blends:[['Rose garden','2 tsp jasmine green tea · 1 tsp rose'],['Evening garden','2 tsp chamomile · a tiny pinch of lavandin. Caffeine-free.'],['Ruby Eden','2 tsp chamomile · ½ tsp hibiscus · a few rose buds. Brews ruby red; lovely with honey.']],steep:[['Jasmine green','75–80°C · 2–3 min'],['Chamomile','Boiling · 5–7 min']],note:'Hibiscus is not recommended during pregnancy.'},
-{id:'honey',name:'Milk and Honey',img:'img/honey.jpg',pos:'50% 45%',col:'#D6AE45',line:'Rooibos and warm spices',bases:['Rooibos','Chamomile'],bots:['Cinnamon','Ginger','Turmeric','Orange peel'],caf:'None',tag:'Caffeine-free',blends:[['Golden rooibos','2 tsp rooibos · a few turmeric pieces · ½ tsp cinnamon · a pinch of ginger. Add warm milk and honey.'],['Honey chamomile','1 tsp rooibos · 1 tsp chamomile · a pinch of cinnamon. Add warm milk and honey.'],['Winter orange','2 tsp rooibos · ½ tsp cinnamon · ½ tsp orange peel']],steep:[['Rooibos','Boiling · 5–8 min'],['Chamomile','Boiling · 5–7 min']],note:'Every blend in this kit is caffeine-free.'}
+{id:'arise',name:'Arise and Shine',img:'img/arise.jpg',pos:'50% 35%',col:'#D9893E',line:'Black teas, citrus and ginger',bases:['Assam black tea','Earl Grey'],bots:['Orange peel','Ginger','Lemongrass'],caf:'Yes',tag:'Contains caffeine',blends:[['Sunrise','Assam, orange peel, ginger'],['Bright Earl Grey','Earl Grey, lemongrass'],['Half and half','Assam, Earl Grey, orange peel']],steep:[['Assam','Boiling · 3–5 min'],['Earl Grey','Boiling · 3–4 min']],note:''},
+{id:'eden',name:'Garden of Eden',img:'img/eden.jpg',pos:'50% 40%',col:'#D8909C',line:'Jasmine, chamomile and florals',bases:['Jasmine green tea','Chamomile'],bots:['Rose','Lavandin','Hibiscus'],caf:'Some (jasmine green)',tag:'Some caffeine',blends:[['Rose garden','Jasmine green tea, rose'],['Evening garden','Chamomile, lavandin'],['Ruby Eden','Chamomile, hibiscus, rose']],steep:[['Jasmine green','75–80°C · 2–3 min'],['Chamomile','Boiling · 5–7 min']],note:'Hibiscus is not recommended during pregnancy.'},
+{id:'honey',name:'Milk and Honey',img:'img/honey.jpg',pos:'50% 45%',col:'#D6AE45',line:'Rooibos and warm spices',bases:['Rooibos','Chamomile'],bots:['Cinnamon','Ginger','Turmeric','Orange peel'],caf:'None',tag:'Caffeine-free',blends:[['Golden rooibos','Rooibos, turmeric, cinnamon, ginger'],['Honey chamomile','Rooibos, chamomile, cinnamon'],['Winter orange','Rooibos, cinnamon, orange peel']],steep:[['Rooibos','Boiling · 5–8 min'],['Chamomile','Boiling · 5–7 min']],note:''}
 ];
 const $=s=>document.querySelector(s);
 const EMAIL='tovestudios.tea@gmail.com';
@@ -670,7 +670,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 $('#prints').innerHTML=K.map(k=>`<a class="print" href="#kits" data-go="k-${k.id}" aria-label="${k.name}: see the blends"><div class="fr"><div class="ph"><img src="${k.img}" alt="Soft-focus flower for ${k.name}" style="object-position:${k.pos}"></div><div class="cap"><div class="nm">${k.name}</div><div class="by">TOVE STUDIOS</div></div></div><div class="bar" style="background:${k.col}"></div><p class="dsc">${k.line}</p></a>`).join('');
 
-$('#cards').innerHTML=K.map(k=>`<details class="krow" id="k-${k.id}"><summary><div class="kn"><span class="kb" style="background:${k.col}"></span><div><i>${k.name}</i></div></div><div class="kc"><span class="lbl2">Teas</span>${k.bases.join(', ')}</div><div class="kc"><span class="lbl2">Botanicals</span>${k.bots.join(', ')}</div><div class="kt"><span class="tag">${k.tag}</span><span class="tog">Recipes</span></div></summary><div class="kbody"><div class="kbl">${k.blends.map(b=>`<div><i>${b[0]}</i><span>${b[1]}</span></div>`).join('')}</div><div class="kst">${k.steep.map(s=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join('')}<span class="mute nt2">${k.note}</span></div></div></details>`).join('');
+$('#cards').innerHTML=K.map(k=>`<details class="krow" id="k-${k.id}"><summary><div class="kn"><span class="kb" style="background:${k.col}"></span><div><i>${k.name}</i><span class="small">${[...k.bases,...k.bots].join(', ')}</span></div></div><div class="kt"><span class="tag">${k.tag}</span><span class="tog">Blends to try</span></div></summary><div class="kbody"><div class="kbl">${k.blends.map(b=>`<div><i>${b[0]}</i><span>${b[1]}</span></div>`).join('')}</div>${k.note?`<p class="small nt2">${k.note}</p>`:''}</div></details>`).join('');
 
 $('#ctable').innerHTML=K.map(k=>`<tr><td data-l="Kit"><span class="sw" style="background:${k.col}"></span><i>${k.name}</i></td><td data-l="Tea bases">${k.bases.join(', ')}</td><td data-l="Botanicals">${k.bots.join(', ')}</td><td data-l="Caffeine">${k.caf}</td></tr>`).join('')+`<tr><td data-l="Kit"><span class="sw" style="background:#C9B48A"></span><i>Your own house blend</i></td><td data-l="Tea bases">One or two of ours</td><td data-l="Botanicals">Up to four of ours</td><td data-l="Caffeine">Your choice</td></tr>`;
 
