@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tove Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: elegant, hushed, warm; few hues, fine rules, lots of air
+   IDEA the Tove market table: black boxes with a cream seal strip, recipe cards as gallery prints
+   PICTURE blur-flower prints for the kits, drawn boxes for bridal and corporate orders
+   COLOUR linen and paper grounds, ink, the black box, champagne; amber, rose, honey per kit
+   TYPE Bodoni Moda (italic for names) + Jost light, as on the packaging
+   LAYOUT title across the top with the picture beneath; columns stack below 720px */
+:root{color-scheme:light;--bg:#F3EEE6;--linen:#E9E3DA;--paper:#FBF8F3;--blush:#F3EAE5;--ink:#1F1C19;--mute:#5E574F;--rule:#CFC6B9;--btn:#151413;--btnink:#F6F1E8;--box:#151413;--champ:#C9B48A;--card:#FBF8F3;--cink:#1F1C19;--amber:#D9893E;--rose:#D8909C;--honey:#D6AE45}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,56px);font-style:italic}
+h2{font-size:clamp(30px,3.6vw,40px);font-style:italic}
+h3{font-size:24px;font-style:italic}
+p{margin:0}
+b{font-weight:500}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em;margin-top:16px}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.nowrap{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font:400 15px Jost,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:hover{opacity:.88}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;padding:6px 0}
+.mark .t{font-family:"Bodoni Moda",serif;font-size:22px;letter-spacing:.42em;margin-right:-.42em;line-height:1}
+.mark .r{width:22px;height:1px;background:currentColor;margin:8px 0 6px}
+.mark .s{font-size:9px;letter-spacing:.6em;margin-right:-.6em;font-weight:400}
+.nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.links a{text-decoration:none;font-size:16px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.links a[aria-current=page]{border-bottom-color:var(--ink)}
+.links a:hover{color:var(--mute)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.page[hidden]{display:none}
+.hero{background:var(--linen)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.price{justify-self:end;text-align:right;display:flex;gap:22px;align-items:flex-end}
+.price .n{font-family:"Bodoni Moda",serif;font-size:clamp(40px,4.4vw,56px);line-height:1}
+.price .l{font-size:14px;color:var(--mute);margin-top:6px}
+.price .div{width:1px;height:56px;background:var(--rule)}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,44px)}
+.print{margin:0;cursor:pointer;text-decoration:none;color:var(--cink);display:block}
+.print .fr{background:var(--card);padding:clamp(8px,1.4vw,18px) clamp(8px,1.4vw,18px) 0;box-shadow:0 22px 34px -22px rgba(20,19,18,.5)}
+.print .ph{aspect-ratio:1/1.08;overflow:hidden}
+.print .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.print:hover .ph img{transform:scale(1.03)}
+.print .cap{padding:clamp(10px,1.6vw,20px) 4px;text-align:center}
+.print .nm{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(15px,2vw,26px);line-height:1.1}
+.print .by{font-size:10px;letter-spacing:.5em;margin-right:-.5em;color:#6B635A;margin-top:8px}
+.print .bar{height:5px;margin-top:0}
+.print .dsc{color:var(--ink);font-size:15px;margin-top:14px;line-height:1.5}
+.print .dsc span{display:block;color:var(--mute);font-size:14px}
+.inbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.list{list-style:none;padding:0;margin:20px 0 0}
+.list li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list li b{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:19px;line-height:1.3}
+.obox{position:relative;width:100%;max-width:480px;aspect-ratio:460/486;container-type:inline-size;margin:0 auto}
+.obox>div{position:absolute;left:0;right:0}
+.olid{top:0;height:47%;background:#1C1A18;border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 2.2cqw #151413;display:grid;place-items:center}
+.onote{width:44%;aspect-ratio:190/96;background:#F6F1E8;color:#1F1C19;display:grid;place-content:center;text-align:center;gap:1.4cqw}
+.onote i{font-family:"Bodoni Moda",serif;font-size:3.6cqw}
+.onote s{text-decoration:none;font-size:1.6cqw;letter-spacing:.5em;margin-right:-.5em}
+.ohinge{top:47%;height:1.4%;background:#0C0B0A}
+.obase{top:48.4%;bottom:0;background:#151413;padding:2.6cqw;border-radius:0 0 4px 4px;box-shadow:0 30px 40px -26px rgba(20,19,18,.6)}
+.oin{height:100%;background:#F3EEE5;padding:3.2cqw;display:grid;grid-template-rows:1fr 1.15fr .6fr;gap:2.6cqw;position:relative;overflow:hidden}
+.orow{display:grid;gap:2.6cqw}
+.cell{background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px #E2DBCF;display:grid;place-items:center}
+.kraft{width:62%;height:56%;background:#C4A57A}
+.dot{width:38%;aspect-ratio:1;border-radius:50%}
+.spoons{display:grid;place-items:center;width:100%}
+.spoon{height:1.8cqw;width:14cqw;position:relative;transform:rotate(-8deg)}
+.spoon::before{content:"";position:absolute;left:0;top:0;width:3.4cqw;height:1.8cqw;border-radius:50%;background:#C79F72}
+.spoon::after{content:"";position:absolute;left:3cqw;right:0;top:.6cqw;height:.6cqw;border-radius:1cqw;background:#C79F72}
+.bags{display:flex;gap:1.2cqw}
+.bags i{width:4.2cqw;height:6cqw;background:#fff;box-shadow:inset 0 0 0 1px #DDD5C8,inset 0 1.2cqw 0 #EFE9DF}
+.ocard{position:absolute;right:6%;top:5%;width:27%;aspect-ratio:2/3;background:#FBF8F3;transform:rotate(6deg);box-shadow:0 2cqw 3.6cqw -1.4cqw rgba(20,19,18,.45);padding:1.8cqw 1.8cqw 0;display:flex;flex-direction:column;z-index:2}
+.ocard img{flex:1;width:100%;height:0;min-height:0;object-fit:cover;object-position:50% 35%}
+.ocard span{font-family:"Bodoni Moda",serif;font-style:italic;font-size:2.4cqw;text-align:center;padding:1.6cqw 0;color:#1F1C19}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:36px}
+.rc{background:var(--card);color:var(--cink);padding:32px 30px 30px;border-top:6px solid;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:20px;box-shadow:0 22px 34px -26px rgba(20,19,18,.45)}
+.rc .in{font-size:15px;color:#5E574F;line-height:1.5}
+.rc .lbl{font-size:13px;color:#6B635A;font-weight:400}
+.rc .bl{display:grid;gap:14px;align-content:start}
+.rc .bl i{font-family:"Bodoni Moda",serif;font-size:20px;display:block;line-height:1.15}
+.rc .bl span{font-size:15px;line-height:1.5;color:#3E3832}
+.rc .st{align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid #E2DBCF;border-bottom:1px solid #E2DBCF;padding:12px 0;font-size:15px}
+.rc .st div{white-space:nowrap}
+.rc .nt{font-size:14px;font-style:italic;color:#5E574F;align-self:end}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid #D8D0C4;border-radius:99px;color:#3E3832;font-weight:400}
+.order{background:var(--paper)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:32px;align-items:start}
+.orows{display:grid;gap:0}
+.orow2{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.orow2:last-child{border-bottom:1px solid var(--rule)}
+.orow2 img{width:64px;height:76px;object-fit:cover}
+.orow2 i{font-family:"Bodoni Moda",serif;font-size:21px;display:block;line-height:1.2}
+.step{display:flex;align-items:center;border:1px solid var(--rule);border-radius:2px}
+.step button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font:300 22px Jost,sans-serif;cursor:pointer}
+.step output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums;font-size:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.fields .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:15px;font-weight:400}
+input,select,textarea{font:300 16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-size:15px;font-weight:400;padding:0;margin-bottom:8px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:300;font-size:16px;min-height:40px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:#151413;flex:none}
+.sum{background:var(--bg);border:1px solid var(--rule);padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+@media(min-width:900px){.sum{position:sticky;top:100px}}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total .n{font-family:"Bodoni Moda",serif;font-size:clamp(48px,6vw,64px);line-height:1;font-variant-numeric:lining-nums}
+.msg{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;font:300 14px/1.6 Jost,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:260px;overflow:auto}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.tile{position:relative;display:grid;align-content:end;min-height:300px;padding:28px;text-decoration:none;color:#1F1C19;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.tile:hover img{transform:scale(1.03)}
+.tile div{position:relative;background:#FBF8F3;padding:20px 22px;max-width:26em}
+.tile p{font-size:15px;color:#5E574F;margin-top:6px}
+.wed{background:var(--blush)}
+.whero{position:relative;min-height:min(76vh,640px);display:grid;align-items:end;padding:max(4vw,16px)}
+.whero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.whero::after{content:"";position:absolute;inset:clamp(12px,2vw,28px);border:1px solid rgba(31,28,25,.3);pointer-events:none}
+.whero.fit{background:#ECE6D7}
+.whero.fit>img{left:auto;right:0;width:auto;max-width:none;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.wcap{position:relative;z-index:1;background:#FBF8F3;color:#1F1C19;padding:clamp(24px,3.4vw,44px);max-width:620px}
+.wcap .lede{color:#5E574F}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
+.offer:first-child{border-top:0}
+.offer.flip>.pic{order:2}
+.offer h2{margin-bottom:14px}
+.chg{margin-top:22px}
+.chg p{font-size:14px;color:var(--mute);margin-bottom:6px}
+.chg ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.drawn{position:relative;width:100%;aspect-ratio:520/332;container-type:inline-size}
+.drawn .lid{position:absolute;left:0;right:0;top:0;height:82%;border-radius:4px 4px 0 0}
+.drawn .fr{position:absolute;left:0;right:0;bottom:0;height:18%;border-radius:0 0 4px 4px}
+.ivory .lid{background:linear-gradient(160deg,#F8F3ED,#F1EAE2);box-shadow:inset 0 0 0 1px #E2D8CC,0 5cqw 7cqw -4.6cqw rgba(20,19,18,.45)}
+.ivory .fr{background:#E6DDD2;box-shadow:inset 0 0 0 1px #E2D8CC}
+.black .lid{background:#151413;box-shadow:0 5cqw 7cqw -4.6cqw rgba(20,19,18,.6)}
+.black .fr{background:#0C0B0A}
+.rib{position:absolute;top:0;bottom:0;left:22%;width:5.5%;background:linear-gradient(90deg,#E2AAB3,#F2CDD2 50%,#E2AAB3)}
+.bow{position:absolute;left:24.75%;top:30%;width:0;height:0}
+.bow i{position:absolute;width:10cqw;height:6cqw;border:1.5cqw solid #EBBBC2;border-radius:50%;top:-3cqw}
+.bow i:nth-of-type(1){right:.6cqw;transform:rotate(-16deg)}
+.bow i:nth-of-type(2){left:.6cqw;transform:rotate(16deg)}
+.bow s{position:absolute;width:1.8cqw;height:10cqw;background:#E7B2BA;top:0}
+.bow s:nth-of-type(1){left:-2.6cqw;transform:rotate(18deg)}
+.bow s:nth-of-type(2){left:.8cqw;transform:rotate(-18deg)}
+.bow b{position:absolute;width:3.4cqw;height:3.4cqw;left:-1.7cqw;top:-1.7cqw;background:#DFA2AC;border-radius:30%}
+.breath{position:absolute;left:28%;top:20%;width:10cqw;height:8cqw;background:radial-gradient(circle at 20% 30%,#fff 0 .7cqw,transparent .8cqw),radial-gradient(circle at 45% 15%,#fff 0 .6cqw,transparent .7cqw),radial-gradient(circle at 60% 40%,#fff 0 .8cqw,transparent .9cqw),radial-gradient(circle at 35% 55%,#fff 0 .6cqw,transparent .7cqw),radial-gradient(circle at 75% 20%,#fff 0 .5cqw,transparent .6cqw);filter:drop-shadow(0 0 .3cqw rgba(0,0,0,.18))}
+.strip{position:absolute;left:42%;width:16%;top:40%;bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:3cqw;text-align:center;color:#1F1C19}
+.strip.framed{box-shadow:inset 0 0 0 .5cqw var(--sp),inset 0 0 0 .7cqw #C9B48A}
+.strip small{font-size:1.7cqw;letter-spacing:.4em;margin-right:-.4em;font-weight:400}
+.strip em{font-family:"Bodoni Moda",serif;font-size:3.6cqw;line-height:1.1;margin-top:1.6cqw}
+.strip .caps{font-family:"Bodoni Moda",serif;font-style:normal;font-size:2.2cqw;letter-spacing:.18em;margin-right:-.18em;line-height:1.3}
+.strip hr{width:3cqw;border:0;border-top:1px solid #1F1C19;margin:2cqw 0}
+.strip .fm{position:absolute;left:0;right:0;bottom:1.4cqw;top:auto;height:10.1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Bodoni Moda",serif;font-style:italic;font-size:1.9cqw;line-height:1.15;padding:0 1cqw}
+.strip .bnd{position:absolute;left:0;right:0;bottom:0;height:1.4cqw}
+.strip .edge{position:absolute;left:0;right:0;bottom:11.5cqw;border-top:1px dashed #B9AE9F;height:0}
+.pouches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.pouch{position:relative;aspect-ratio:2/3;background:linear-gradient(105deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0)),#F3EEE6;box-shadow:inset 0 0 0 1px #D6CDBF,0 20px 28px -22px rgba(20,19,18,.5);container-type:inline-size}
+.pouch .tea{position:absolute;left:7%;right:7%;bottom:5%;height:40%;background:radial-gradient(circle at 30% 40%,#B09E7E 0 1px,transparent 1.6px) 0 0/11px 9px,radial-gradient(circle at 70% 70%,#B5A487 0 1.2px,transparent 1.8px) 4px 3px/13px 12px,#C2B39C;opacity:.9}
+.pouch .tb{position:absolute;left:7%;right:7%;bottom:47%;height:10%;background:#E6DDD0}
+.pouch .top{position:absolute;left:0;right:0;top:0;height:33%;background:#FBF8F3;box-shadow:0 2cqw 4cqw -2cqw rgba(20,19,18,.4);display:grid;place-content:center;text-align:center;color:#1F1C19;border-bottom:1px solid #E8DFD4}
+.pouch .top em{font-family:"Bodoni Moda",serif;font-size:9cqw;line-height:1.1}
+.pouch .top span{font-size:6cqw;color:#6B635A;margin-top:2cqw;white-space:nowrap}
+.pouch .stp{position:absolute;left:44%;width:12%;top:4%;height:1.6cqw;background:#9A9186}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:32px}
+.steps div{border-top:1px solid var(--ink);padding-top:16px}
+.steps b{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:21px;display:block;line-height:1.2;margin-bottom:8px}
+.steps p{font-size:16px;color:var(--mute)}
+.enq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:32px;align-items:start}
+.corp{background:var(--box);color:#EFE7DA}
+.corp .lede{color:#B9B0A4}
+.corp .btn{background:#EFE7DA;color:#151413;border-color:#EFE7DA}
+.corp .btn.ghost{background:transparent;color:#EFE7DA;border-color:#5E574F}
+.chero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(32px,4vw,52px)}
+.corp .drawn .lid{background:linear-gradient(160deg,#2A2622,#1B1917);box-shadow:inset 0 0 0 1px #2E2A26,0 5cqw 7cqw -4.6cqw rgba(0,0,0,.8)}
+.corp .drawn .fr{background:#0C0B0A;box-shadow:inset 0 0 0 1px #2A2623}
+.clist{list-style:none;padding:0;margin:0;display:grid}
+.clist li{padding:12px 0;border-top:1px solid #3A342E;font-size:16px}
+.clist li:last-child{border-bottom:1px solid #3A342E}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--ink)}
+.uses div{padding:22px clamp(12px,2vw,28px) 4px 0}
+.uses div+div{padding-left:clamp(12px,2vw,28px);border-left:1px solid var(--rule)}
+.uses h3{margin-bottom:10px}
+.uses p{font-size:16px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px}
+th{text-align:left;font-weight:400;font-size:14px;color:var(--mute);padding:10px 16px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td i{font-family:"Bodoni Moda",serif;font-size:20px}
+.sw{display:inline-block;width:28px;height:8px;vertical-align:middle;margin-right:8px}
+.foot{background:var(--linen);color:var(--ink);border-top:1px solid var(--rule);padding:56px max(5vw,16px) 36px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+.foot .mark .r{background:var(--ink)}
+.foot .mark .s{color:var(--ink)}
+.foot p,.foot li{font-size:15px;color:var(--mute)}
+.foot h3{font-size:19px;color:var(--ink);margin-bottom:12px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration-color:var(--rule);text-underline-offset:3px}
+.fine{border-top:1px solid var(--rule);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+.klist{margin-top:28px;border-top:1px solid var(--ink)}
+.real{margin:0}
+.car{width:100%;max-width:560px;margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:flex;flex-direction:column}
+.slide img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.cfr{aspect-ratio:3/2;display:grid;place-items:center;background:var(--linen)}
+.slide.concept .obox{height:94%;width:auto;max-width:none;aspect-ratio:460/486}
+.slide figcaption{font-family:"Bodoni Moda",serif;font-style:italic;font-size:18px;text-align:center;padding-top:12px}
+.cnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.cbtn{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink);font:300 24px/1 Jost,sans-serif;cursor:pointer}
+.cbtn:hover{background:var(--paper)}
+.dots{display:flex;gap:4px}
+.dots button{width:28px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.dots button[aria-current=true]::after{background:var(--ink)}
+.real img{width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/1;object-fit:cover;box-shadow:0 26px 40px -28px rgba(20,19,18,.55)}
+.wide{margin:clamp(24px,3vw,40px) 0 0}
+.wide img{width:100%;height:clamp(240px,38vw,600px);object-fit:cover;object-position:50% 50%}
+.clean,.dash{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--rule)}
+.clean li,.dash li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.clean li{font-family:"Bodoni Moda",serif;font-style:italic;font-size:22px;line-height:1.3}
+.krow{border-bottom:1px solid var(--rule)}
+.krow summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) 15em;gap:24px;align-items:center;padding:22px 0;cursor:pointer}
+.krow summary::-webkit-details-marker{display:none}
+.kn{display:flex;gap:16px;align-items:center}
+.kb{width:6px;align-self:stretch;min-height:30px;flex:none}
+.kn i{font-family:"Bodoni Moda",serif;font-size:24px;display:block;line-height:1.15}
+.kn .small{display:block;margin-top:4px}
+.kc{font-size:15px;line-height:1.5}
+.lbl2{display:block;font-size:13px;color:var(--mute)}
+.kt{display:flex;gap:16px;align-items:center;justify-content:flex-end}
+.krow .tag{color:var(--ink);border-color:var(--rule);white-space:nowrap}
+.tog{font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.tog::after{content:"+";font-size:20px;line-height:1;width:20px;text-align:center}
+.krow[open] .tog::after{content:"−"}
+.krow summary:hover .tog{color:var(--mute)}
+.kbody{display:grid;gap:18px;padding:0 0 28px 22px}
+.kbl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kbl i{font-family:"Bodoni Moda",serif;font-size:19px;display:block;line-height:1.2;margin-bottom:4px}
+.kbl span{font-size:15px;color:var(--mute);line-height:1.5}
+.kst{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
+.kst span{white-space:nowrap}
+.kst b{font-weight:500}
+.kst .nt2{white-space:normal;font-style:italic}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ctl box" "ctl card";gap:28px clamp(28px,4vw,64px);margin-top:32px;align-items:start}
+.bbox{grid-area:box}
+.bctl{grid-area:ctl}
+.bcard{grid-area:card}
+.grp{margin-bottom:28px}
+.grp .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.grp .hd b{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink);font:300 16px Jost,sans-serif;cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chip small{font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.chip.sm{min-height:40px;padding:0 14px;font-size:15px}
+.rc.solo{grid-row:auto;grid-template-rows:none}
+.rc .step{border-color:#D8D0C4}
+.rc .step button,.rc .step output{color:#1F1C19}
+.rc .btn{background:#151413;color:#F6F1E8;border-color:#151413}
+.rc .btn:disabled{opacity:.4;cursor:not-allowed}
+.addrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cbx{width:64px;height:76px;background:#151413;position:relative}
+.cbx::after{content:"";position:absolute;left:40%;width:20%;top:30%;bottom:0;background:#F6F1E8;box-shadow:inset 0 -4px 0 #C9B48A}
+.strip em{padding:0 1.2cqw;overflow-wrap:anywhere}
+@media(max-width:899px){.cards{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses div:nth-child(3){padding-left:0;border-left:0}.uses div{border-top:1px solid var(--rule)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero-top,.inbox,.ogrid,.offer,.enq,.chero,.more{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "ctl" "card"}.krow summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}.kn{grid-column:1/-1}.kt{grid-column:1/-1;justify-content:space-between}.kbl{grid-template-columns:minmax(0,1fr);gap:16px}.kbody{padding-left:0}.offer.flip>.pic{order:0}.price{justify-self:start;text-align:left}.nav .wrap{justify-content:center}.links{justify-content:center}.list li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){body{font-size:16px}.print .by{display:none}.print .dsc{display:none}.fields{grid-template-columns:minmax(0,1fr)}.uses,.steps{grid-template-columns:minmax(0,1fr)}.uses div,.uses div+div{padding-left:0;border-left:0}.fgrid{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 10px;font-size:15px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-size:14px}.whero{min-height:auto;padding-top:56vw}.whero.fit>img{left:0;width:100%;top:0;bottom:auto;height:72vw;object-fit:cover;object-position:var(--pp,50% 40%);-webkit-mask-image:none;mask-image:none}}
+@media(prefers-reduced-motion:reduce){.print .ph img,.tile img{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap">
+<a class="mark" href="#kits" aria-label="Tove Studios, home"><span class="t">TOVE</span><span class="r"></span><span class="s">STUDIOS</span></a>
+<nav class="links" aria-label="Pages">
+<a href="#kits" data-p="kits">Tea kits</a>
+<a href="#weddings" data-p="weddings">Weddings</a>
+<a href="#corporate" data-p="corporate">Corporate</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- ============ KITS ============ -->
+<section class="page" data-page="kits">
+<div class="band hero">
+<div class="wrap">
+<div class="hero-top">
+<div>
+<h1>Blend-your-own tea kits</h1>
+<p class="lede">Organic teas and botanicals, blended your way.</p>
+</div>
+<div class="price">
+<div><div class="n">$25</div><div class="l">per kit</div></div>
+<div class="div"></div>
+<div><div class="n">$45</div><div class="l nowrap">any two kits</div></div>
+</div>
+</div>
+<div class="prints" id="prints"></div>
+<p style="margin-top:32px;font-size:16px">Or <a href="#kits" data-go="build">build your own kit</a></p>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap inbox">
+<div class="car" aria-roledescription="carousel" aria-label="Inside the box">
+<div class="track" id="car" tabindex="0">
+<figure class="slide"><img src="img/box-arise.jpg" alt="An open Arise and Shine kit with its pouches, wooden spoon and ingredient jars" loading="lazy"><figcaption>Arise and Shine</figcaption></figure>
+<figure class="slide"><img src="img/box-eden.jpg" alt="An open Garden of Eden kit with its pouches, wooden spoon and ingredient jars" loading="lazy"><figcaption>Garden of Eden</figcaption></figure>
+<figure class="slide"><img src="img/box-honey.jpg" alt="An open Milk and Honey kit with its pouches, wooden spoon and ingredient jars" loading="lazy"><figcaption>Milk and Honey</figcaption></figure>
+<figure class="slide concept"><div class="cfr"><div class="obox" role="img" aria-label="An open Tove box: a note inside the lid, two tea pouches, three botanical pouches, a wooden spoon, empty tea bags and the recipe card">
+<div class="olid"><div class="onote"><i>Your blend, your way.</i><s>TOVE STUDIOS</s></div></div>
+<div class="ohinge"></div>
+<div class="obase"><div class="oin">
+<div class="orow" style="grid-template-columns:1fr 1fr"><div class="cell"><div class="kraft"></div></div><div class="cell"><div class="kraft"></div></div></div>
+<div class="orow" style="grid-template-columns:1fr 1fr 1fr"><div class="cell"><div class="dot" style="background:#D98A3E"></div></div><div class="cell"><div class="dot" style="background:#D9C08A"></div></div><div class="cell"><div class="dot" style="background:#A9B07A"></div></div></div>
+<div class="orow" style="grid-template-columns:1.4fr 1fr"><div class="cell"><div class="spoons"><div class="spoon"></div></div></div><div class="cell"><div class="bags"><i></i><i></i><i></i></div></div></div>
+<div class="ocard"><img src="img/arise.jpg" alt=""><span>Arise and Shine</span></div>
+</div></div>
+</div></div><figcaption>Inside the box</figcaption></figure>
+</div>
+<div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="Previous picture">‹</button><div class="dots" id="dots"></div><button type="button" class="cbtn" data-dir="1" aria-label="Next picture">›</button></div>
+</div>
+
+<div>
+<h2>In every box</h2>
+<ul class="clean">
+<li>Two tea bases</li>
+<li>Botanicals</li>
+<li>Wooden spoon</li>
+<li>Empty tea bags</li>
+<li>Recipe card</li>
+</ul>
+<p class="small" style="margin-top:16px">Makes about 7 to 10 cups. All organic.</p>
+</div>
+</div>
+</div>
+
+<div class="band" style="background:var(--linen)" id="blends">
+<div class="wrap">
+<h2>The kits</h2>
+<div class="klist" id="cards"></div>
+</div>
+</div>
+
+<div class="band" id="build">
+<div class="wrap">
+<div class="hero-top" style="margin-bottom:0">
+<div><h2>Build your own kit</h2><p class="lede">Pick one or two teas and up to four botanicals, then name it.</p></div>
+<div class="price"><div><div class="n">$30</div><div class="l">per kit</div></div></div>
+</div>
+<div class="bgrid">
+<div class="bbox">
+<div class="drawn black" role="img" aria-label="Your kit's box, sealed with a strip carrying its name">
+<div class="lid"></div><div class="fr"></div>
+<div class="strip" style="background:#F6F1E8"><small>TOVE</small><em id="b-strip" style="font-size:3cqw">Your blend</em><hr><span class="edge"></span><span class="fm">Your blend, your way.</span><span class="bnd" style="background:#C9B48A"></span></div>
+</div>
+</div>
+<div class="bctl">
+<div class="grp"><div class="hd"><b>Tea bases</b><span class="small" id="b-bases-n"></span></div><div class="chips" id="b-bases"></div></div>
+<div class="grp"><div class="hd"><b>Botanicals</b><span class="small" id="b-bots-n"></span></div><div class="chips" id="b-bots"></div></div>
+<div class="grp"><div class="hd"><b>To sweeten</b><span class="small">optional</span></div><div class="chips"><button type="button" class="chip" id="b-stevia" aria-pressed="false"><i style="background:#A7C27D"></i>Stevia leaf<small>+$2</small></button></div></div>
+<form class="grp" data-form="build" onsubmit="return false"><label>Name your kit<input id="b-name" name="Kit name" maxlength="24" placeholder="e.g. Slow Sunday"></label></form>
+</div>
+<article class="rc solo bcard" style="border-top-color:#C9B48A">
+<div><h3 id="b-title">Your blend</h3><p class="in" id="b-ing" style="margin-top:8px"></p><p style="margin-top:12px" id="b-cafp"><span class="tag" id="b-caf"></span></p></div>
+<p class="nt" id="b-note" hidden></p>
+<div class="addrow"><div class="step"><button type="button" data-bq="-1" aria-label="One fewer">−</button><output id="b-q">1</output><button type="button" data-bq="1" aria-label="One more">+</button></div><button class="btn" type="button" id="b-add">Add to order · $30</button></div>
+<p class="small" id="b-hint" aria-live="polite" style="color:#5E574F"></p>
+</article>
+</div>
+</div>
+</div>
+
+<div class="band order" id="order">
+<div class="wrap">
+<h2>Order</h2>
+<p class="lede">Choose your kits and email us the order.</p>
+<div class="ogrid">
+<div>
+<div class="orows" id="orows"></div>
+<form class="fields" data-form="order" onsubmit="return false">
+<label>Your name<input id="o-name" name="Name" autocomplete="name"></label>
+<label>Email or phone<input id="o-contact" name="Contact" autocomplete="email"></label>
+<label class="full">Notes<textarea id="o-notes" name="Notes"></textarea></label>
+</form>
+</div>
+<div class="sum" aria-live="polite">
+<div class="total"><span class="mute" id="o-count">2 kits</span><span class="n" id="o-total">$45</span></div>
+<p class="small" id="o-break">1 pair at $45</p>
+<pre class="msg" id="o-msg"></pre>
+<div class="row"><button class="btn" type="button" data-copy="o-msg">Copy order</button><a class="btn ghost" href="mailto:tovestudios.tea@gmail.com?subject=Tea%20kit%20order">Open email</a></div>
+<p class="small">Send to <b class="nowrap">tovestudios.tea@gmail.com</b></p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="band" style="padding-bottom:0">
+<div class="wrap">
+<h2>At the market</h2>
+<p class="lede">Find us at markets around Toronto.</p>
+</div>
+</div>
+<figure class="wide"><img src="img/market-table.jpg" alt="The Tove Studios market table with all three kits open and jars of their ingredients"></figure>
+
+<div class="band">
+<div class="wrap more">
+<a class="tile" href="#weddings"><img src="img/white.jpg" alt="" style="object-position:40% 35%"><div><h3>Weddings &amp; bridal</h3><p>Bridesmaid boxes, couple’s gifts and favours.</p></div></a>
+<a class="tile" href="#corporate"><img src="img/red.jpg" alt="" style="object-position:50% 30%"><div><h3>Corporate gifts</h3><p>Gifts sealed with your company’s name.</p></div></a>
+</div>
+</div>
+</section>
+
+<!-- ============ WEDDINGS ============ -->
+<section class="page wed" data-page="weddings" hidden>
+<div class="whero fit" style="--pp:45% 35%">
+<img src="img/white.jpg" alt="Soft-focus white flower">
+<div class="wcap">
+<h1>Weddings &amp; bridal</h1>
+<p class="lede">Bridesmaid boxes, gifts for the couple and favours, filled with our blends or your own.</p>
+<div class="row" style="margin-top:24px"><button class="btn" type="button" data-go="w-enq" style="background:#151413;color:#F6F1E8;border-color:#151413">Enquire</button></div>
+</div>
+</div>
+
+<div class="band" style="padding-block:clamp(8px,2vw,24px)">
+<div class="wrap">
+<div class="offer">
+<div class="pic">
+<div class="drawn ivory" role="img" aria-label="An ivory box tied with blush ribbon, sealed with a strip reading For Sarah">
+<div class="lid"></div><div class="fr"></div>
+<div class="rib"></div>
+<div class="breath"></div>
+<div class="bow"><s></s><s></s><i></i><i></i><b></b></div>
+<div class="strip framed" style="background:#F4E4DF;--sp:#F4E4DF"><small>FOR</small><em>Sarah</em><hr><span class="edge"></span><span class="fm">Will you be my bridesmaid?</span><span class="bnd" style="background:#D8909C"></span></div>
+</div>
+</div>
+<div>
+<h2>Will you be my bridesmaid?</h2>
+<p>A full kit for each bridesmaid, sealed with her name.</p>
+<ul class="dash"><li>Her name and your question</li><li>A note inside the lid</li><li>Our blend or your own</li></ul>
+</div>
+</div>
+
+<div class="offer flip">
+<div class="pic">
+<div class="drawn black" role="img" aria-label="A black box sealed with a white strip reading For Amara and Theo, Love is brewing">
+<div class="lid"></div><div class="fr"></div>
+<div class="strip framed" style="background:#FFFFFF;--sp:#FFFFFF"><small>FOR</small><em>Amara &amp;<br>Theo</em><hr><span class="edge"></span><span class="fm">Love is brewing</span><span class="bnd" style="background:#D8909C"></span></div>
+</div>
+</div>
+<div>
+<h2>A gift for the couple</h2>
+<p>A kit for the newlyweds, sealed with both their names.</p>
+<ul class="dash"><li>Their names and a message</li><li>A note inside the lid</li><li>Our blend or your own</li></ul>
+</div>
+</div>
+
+<div class="offer">
+<div class="pic">
+<div class="pouches" role="img" aria-label="Three glassine favour pouches with folded toppers reading Amara and Theo, June 12, 2027">
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Amara &amp; Theo</em><span>June 12, 2027</span></div><div class="stp"></div></div>
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Amara &amp; Theo</em><span>June 12, 2027</span></div><div class="stp"></div></div>
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Amara &amp; Theo</em><span>June 12, 2027</span></div><div class="stp"></div></div>
+</div>
+</div>
+<div>
+<h2>Shower &amp; wedding favours</h2>
+<p>A mini pouch of tea with two tea bags, topped with your names and date.</p>
+<ul class="dash"><li>Your names and the date</li><li>Our blend or your own</li></ul>
+</div>
+</div>
+<p class="small" style="padding-bottom:24px">Names in the pictures are examples.</p>
+</div>
+</div>
+
+<div class="band" style="background:var(--paper)">
+<div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div><b>Tell us the date</b><p>And roughly how many.</p></div>
+<div><b>Choose the tea and words</b><p>Our blend or your own.</p></div>
+<div><b>Approve a proof</b><p>Before anything is printed.</p></div>
+<div><b>We make every piece</b><p>By hand, in Toronto.</p></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="w-enq">
+<div class="wrap">
+<h2>Enquire</h2>
+<div class="enq">
+<form class="fields" data-form="wedding" onsubmit="return false" style="margin-top:0">
+<fieldset class="full"><legend>What are you planning?</legend>
+<label class="chk"><input type="checkbox" id="w-t1" name="Bridesmaid boxes" checked>Bridesmaid boxes</label>
+<label class="chk"><input type="checkbox" id="w-t2" name="Gift for the couple">A gift for the couple</label>
+<label class="chk"><input type="checkbox" id="w-t3" name="Favours">Favours</label>
+</fieldset>
+<label>Your name<input id="w-name" name="Name" autocomplete="name"></label>
+<label>Email or phone<input id="w-contact" name="Contact" autocomplete="email"></label>
+<label>Date<input id="w-date" name="Date" type="date"></label>
+<label>How many<input id="w-qty" name="How many" placeholder="e.g. 6 boxes, 120 favours"></label>
+<label class="full">Tea<select id="w-kit" name="Tea"><option>Not sure yet</option><option>Arise and Shine</option><option>Garden of Eden</option><option>Milk and Honey</option><option>Our own blend</option></select></label>
+<label class="full">Anything else<textarea id="w-notes" name="Notes"></textarea></label>
+</form>
+<div class="sum">
+<h3>Your enquiry</h3>
+<pre class="msg" id="w-msg"></pre>
+<div class="row"><button class="btn" type="button" data-copy="w-msg">Copy enquiry</button><a class="btn ghost" href="mailto:tovestudios.tea@gmail.com?subject=Wedding%20enquiry">Open email</a></div>
+<p class="small">Send to <b class="nowrap">tovestudios.tea@gmail.com</b>. We’ll reply with a quote.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ CORPORATE ============ -->
+<section class="page" data-page="corporate" hidden>
+<div class="whero fit" style="background:#F0EDE4;--pp:50% 30%">
+<img src="img/red.jpg" alt="Soft-focus red flower">
+<div class="wcap">
+<h1>Corporate gifts &amp; events</h1>
+<p class="lede">Tea kits sealed with your company’s name, for clients, teams, new hires and events.</p>
+<div class="row" style="margin-top:24px"><button class="btn" type="button" data-go="c-enq" style="background:#151413;color:#F6F1E8;border-color:#151413">Request a quote</button></div>
+</div>
+</div>
+
+<div class="band" style="padding-block:clamp(8px,2vw,24px)">
+<div class="wrap">
+<div class="offer">
+<div class="pic">
+<div class="drawn black" role="img" aria-label="A black box sealed with a cream strip reading Made for Harbour and Pine, With thanks for a great year">
+<div class="lid"></div><div class="fr"></div>
+<div class="strip" style="background:#F6F1E8"><small>MADE FOR</small><em class="caps" style="margin-top:2cqw">HARBOUR<br>&amp; PINE</em><hr><span class="edge"></span><span class="fm">With thanks for a great year</span><span class="bnd" style="background:#D9893E"></span></div>
+</div>
+</div>
+<div>
+<h2>Sealed with your name</h2>
+<p>A full kit for each person, sealed with your company’s name or logo.</p>
+<ul class="dash"><li>Your name or logo</li><li>Your thank-you message</li><li>A note for all, or one per name</li><li>Our blend or your own house blend</li></ul>
+</div>
+</div>
+
+<div class="offer flip">
+<div class="pic">
+<div class="pouches" role="img" aria-label="Three favour pouches with toppers reading Harbour and Pine, Spring Summit">
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Harbour &amp; Pine</em><span>Spring Summit</span></div><div class="stp"></div></div>
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Harbour &amp; Pine</em><span>Spring Summit</span></div><div class="stp"></div></div>
+<div class="pouch"><div class="tb"></div><div class="tea"></div><div class="top"><em>Harbour &amp; Pine</em><span>Spring Summit</span></div><div class="stp"></div></div>
+</div>
+</div>
+<div>
+<h2>Event favours</h2>
+<p>A mini pouch of tea with two tea bags, topped with your event’s name.</p>
+<ul class="dash"><li>Your event name and date</li><li>Our blend or your own</li></ul>
+</div>
+</div>
+<p class="small" style="padding-bottom:24px">Harbour &amp; Pine is a made-up example.</p>
+</div>
+</div>
+
+<div class="band" style="background:var(--linen)">
+<div class="wrap">
+<h2>The kits</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kit</th><th>Tea bases</th><th>Botanicals</th><th>Caffeine</th></tr></thead>
+<tbody id="ctable"></tbody>
+</table></div>
+</div>
+</div>
+
+<div class="band" style="background:var(--paper)">
+<div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div><b>Tell us how many</b><p>And when you need them.</p></div>
+<div><b>Choose the tea and words</b><p>Our blend or your own.</p></div>
+<div><b>Approve a proof</b><p>Before anything is printed.</p></div>
+<div><b>We make every piece</b><p>By hand, in Toronto.</p></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="c-enq">
+<div class="wrap">
+<h2>Request a quote</h2>
+<div class="enq">
+<form class="fields" data-form="corporate" onsubmit="return false" style="margin-top:0">
+<label>Company<input id="c-co" name="Company" autocomplete="organization"></label>
+<label>Your name<input id="c-name" name="Name" autocomplete="name"></label>
+<label>Email<input id="c-email" name="Email" type="email" autocomplete="email"></label>
+<label>How many kits<input id="c-qty" name="Quantity" inputmode="numeric" placeholder="e.g. 40"></label>
+<label>Needed by<input id="c-date" name="Needed by" type="date"></label>
+<label>Kit<select id="c-kit" name="Kit"><option>Not sure yet</option><option>Arise and Shine</option><option>Garden of Eden</option><option>Milk and Honey</option><option>A mix of all three</option><option>Our own house blend</option></select></label>
+<label class="full">Your message, or anything else<textarea id="c-notes" name="Notes"></textarea></label>
+</form>
+<div class="sum">
+<h3>Your request</h3>
+<pre class="msg" id="c-msg"></pre>
+<div class="row"><button class="btn" type="button" data-copy="c-msg">Copy request</button><a class="btn ghost" href="mailto:tovestudios.tea@gmail.com?subject=Corporate%20gift%20quote">Open email</a></div>
+<p class="small">Send to <b class="nowrap">tovestudios.tea@gmail.com</b>. We’ll reply with a quote and a proof.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="fgrid">
+<div>
+<a class="mark" href="#kits" aria-label="Tove Studios, home"><span class="t">TOVE</span><span class="r"></span><span class="s">STUDIOS</span></a>
+<p style="margin-top:16px">Blend-your-own tea kits, made in Toronto. All our teas and botanicals are organic. Thank you for supporting a small business.</p>
+</div>
+<div><h3>Shop</h3><ul><li><a href="#kits">Tea kits</a></li><li><a href="#weddings">Weddings &amp; bridal</a></li><li><a href="#corporate">Corporate gifts</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:tovestudios.tea@gmail.com">tovestudios.tea@gmail.com</a></li><li>Toronto, Ontario</li></ul></div>
+<div><h3>Find us</h3><ul><li>At markets around Toronto</li></ul></div>
+</div>
+<div class="fine"><span>© 2026 Tove Studios</span><span>Your blend, your way.</span></div>
+</div>
+</footer>
+
+<script>
+{
+const K=[
+{id:'arise',name:'Arise and Shine',img:'img/arise.jpg',pos:'50% 35%',col:'#D9893E',line:'Black teas, citrus and ginger',bases:['Assam black tea','Earl Grey'],bots:['Orange peel','Ginger','Lemongrass'],caf:'Yes',tag:'Contains caffeine',blends:[['Sunrise','2 tsp Assam · ½ tsp orange peel · a pinch of ginger'],['Bright Earl Grey','2 tsp Earl Grey · ½ tsp lemongrass'],['Half and half','1 tsp of each tea · a little orange peel']],steep:[['Assam','Boiling · 3–5 min'],['Earl Grey','Boiling · 3–4 min']],note:''},
+{id:'eden',name:'Garden of Eden',img:'img/eden.jpg',pos:'50% 40%',col:'#D8909C',line:'Jasmine, chamomile and florals',bases:['Jasmine green tea','Chamomile'],bots:['Rose','Lavandin','Hibiscus'],caf:'Some (jasmine green)',tag:'Some caffeine',blends:[['Rose garden','2 tsp jasmine green tea · 1 tsp rose'],['Evening garden','2 tsp chamomile · a tiny pinch of lavandin. Caffeine-free.'],['Ruby Eden','2 tsp chamomile · ½ tsp hibiscus · a few rose buds. Brews ruby red; lovely with honey.']],steep:[['Jasmine green','75–80°C · 2–3 min'],['Chamomile','Boiling · 5–7 min']],note:'Hibiscus is not recommended during pregnancy.'},
+{id:'honey',name:'Milk and Honey',img:'img/honey.jpg',pos:'50% 45%',col:'#D6AE45',line:'Rooibos and warm spices',bases:['Rooibos','Chamomile'],bots:['Cinnamon','Ginger','Turmeric','Orange peel'],caf:'None',tag:'Caffeine-free',blends:[['Golden rooibos','2 tsp rooibos · a few turmeric pieces · ½ tsp cinnamon · a pinch of ginger. Add warm milk and honey.'],['Honey chamomile','1 tsp rooibos · 1 tsp chamomile · a pinch of cinnamon. Add warm milk and honey.'],['Winter orange','2 tsp rooibos · ½ tsp cinnamon · ½ tsp orange peel']],steep:[['Rooibos','Boiling · 5–8 min'],['Chamomile','Boiling · 5–7 min']],note:'Every blend in this kit is caffeine-free.'}
+];
+const $=s=>document.querySelector(s);
+const EMAIL='tovestudios.tea@gmail.com';
+const PRICE=25,PAIR=45,CPRICE=30,SWEET=2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#prints').innerHTML=K.map(k=>`<a class="print" href="#kits" data-go="k-${k.id}" aria-label="${k.name}: see the blends"><div class="fr"><div class="ph"><img src="${k.img}" alt="Soft-focus flower for ${k.name}" style="object-position:${k.pos}"></div><div class="cap"><div class="nm">${k.name}</div><div class="by">TOVE STUDIOS</div></div></div><div class="bar" style="background:${k.col}"></div><p class="dsc">${k.line}</p></a>`).join('');
+
+$('#cards').innerHTML=K.map(k=>`<details class="krow" id="k-${k.id}"><summary><div class="kn"><span class="kb" style="background:${k.col}"></span><div><i>${k.name}</i></div></div><div class="kc"><span class="lbl2">Teas</span>${k.bases.join(', ')}</div><div class="kc"><span class="lbl2">Botanicals</span>${k.bots.join(', ')}</div><div class="kt"><span class="tag">${k.tag}</span><span class="tog">Recipes</span></div></summary><div class="kbody"><div class="kbl">${k.blends.map(b=>`<div><i>${b[0]}</i><span>${b[1]}</span></div>`).join('')}</div><div class="kst">${k.steep.map(s=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join('')}<span class="mute nt2">${k.note}</span></div></div></details>`).join('');
+
+$('#ctable').innerHTML=K.map(k=>`<tr><td data-l="Kit"><span class="sw" style="background:${k.col}"></span><i>${k.name}</i></td><td data-l="Tea bases">${k.bases.join(', ')}</td><td data-l="Botanicals">${k.bots.join(', ')}</td><td data-l="Caffeine">${k.caf}</td></tr>`).join('')+`<tr><td data-l="Kit"><span class="sw" style="background:#C9B48A"></span><i>Your own house blend</i></td><td data-l="Tea bases">One or two of ours</td><td data-l="Botanicals">Up to four of ours</td><td data-l="Caffeine">Your choice</td></tr>`;
+
+/* carousel */
+const tr=$('#car');
+if(tr){const sl=[...tr.children];
+$('#dots').innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Picture ${i+1} of ${sl.length}"></button>`).join('');
+const dots=[...$('#dots').children];
+const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'})};
+const mark=()=>{const c=cur();dots.forEach((d,i)=>d.setAttribute('aria-current',i===c))};
+tr.addEventListener('scroll',()=>requestAnimationFrame(mark));
+dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>go(cur()+ +b.dataset.dir)));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+mark()}
+
+/* routing */
+const P=['kits','weddings','corporate'];
+const route=()=>{let h=location.hash.slice(1);if(!P.includes(h))h='kits';document.querySelectorAll('.page').forEach(p=>{p.hidden=p.dataset.page!==h});document.querySelectorAll('.links a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+route();
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const t=document.getElementById(g.dataset.go);if(t){e.preventDefault();if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+
+/* remembered inputs */
+let saved={};try{saved=JSON.parse(localStorage.getItem('tove-site')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('tove-site',JSON.stringify(saved))}catch(e){}};
+document.querySelectorAll('form input,form select,form textarea').forEach(el=>{if(!(el.id in saved))return;if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]});
+
+/* order builder */
+const q={arise:1,eden:1,honey:0};
+if(saved.q)Object.keys(q).forEach(k=>{const v=+saved.q[k];if(v>=0&&v<100)q[k]=v});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ING={bases:[['Assam black tea','#7A3F24',1,'Boiling · 3–5 min'],['Earl Grey','#4E3B2E',1,'Boiling · 3–4 min'],['Jasmine green tea','#9AA36A',1,'75–80°C · 2–3 min'],['Chamomile','#E5C35E',0,'Boiling · 5–7 min'],['Rooibos','#A8452E',0,'Boiling · 5–8 min']],bots:[['Cinnamon','#9B5B34'],['Elderberry','#4B2E4F'],['Ginger','#D9C08A'],['Hibiscus','#A3324A'],['Lavandin','#9C8DB8'],['Lemon peel','#E8D35A'],['Lemongrass','#A9B07A'],['Orange peel','#D98A3E'],['Peppermint','#6E9E7A'],['Raspberry','#C0485E'],['Rose','#D8909C'],['Spearmint','#8DB596'],['Turmeric','#D9A21E']]};
+const okName={bases:ING.bases.map(x=>x[0]),bots:ING.bots.map(x=>x[0])};
+const clean=(g,a)=>Array.isArray(a)?a.filter(n=>okName[g].includes(n)):[];
+let custom=Array.isArray(saved.custom)?saved.custom.filter(c=>c&&+c.qty>0).map(c=>({name:String(c.name||'Your own blend').slice(0,24),bases:clean('bases',c.bases),bots:clean('bots',c.bots),qty:Math.min(99,+c.qty),sweet:!!c.sweet})):[];
+const kitRow=k=>`<div class="orow2"><img src="${k.img}" alt="" style="object-position:${k.pos}"><div><i>${k.name}</i><span class="small">${k.bases.join(' and ')}</span></div><div class="step"><button type="button" data-k="${k.id}" data-d="-1" aria-label="One fewer ${k.name}">−</button><output id="q-${k.id}">0</output><button type="button" data-k="${k.id}" data-d="1" aria-label="One more ${k.name}">+</button></div></div>`;
+const customRow=(c,i)=>`<div class="orow2"><div class="cbx" aria-hidden="true"></div><div><i>${esc(c.name)}</i><span class="small">Own blend · ${esc(c.bases.join(' and '))}, with ${esc(c.bots.join(', ').toLowerCase())}${c.sweet?', plus stevia':''}</span></div><div class="step"><button type="button" data-c="${i}" data-d="-1" aria-label="One fewer ${esc(c.name)}">−</button><output>${c.qty}</output><button type="button" data-c="${i}" data-d="1" aria-label="One more ${esc(c.name)}">+</button></div></div>`;
+const renderRows=()=>{$('#orows').innerHTML=K.map(kitRow).join('')+custom.map(customRow).join('')};
+renderRows();
+const money=n=>'$'+n;
+const val=id=>($('#'+id)?.value||'').trim();
+const renderOrder=()=>{
+let ns=0,nc=0;K.forEach(k=>{$('#q-'+k.id).textContent=q[k.id];ns+=q[k.id]});custom.forEach(c=>{nc+=c.qty});const n=ns+nc;
+const pairs=Math.floor(ns/2),single=ns%2,std=pairs*PAIR+single*PRICE,sq=custom.reduce((t,c)=>t+(c.sweet?c.qty:0),0),total=std+nc*CPRICE+sq*SWEET,saving=ns*PRICE-std;
+$('#o-count').textContent=n===1?'1 kit':n+' kits';
+$('#o-total').textContent=money(total);
+$('#o-break').textContent=n===0?'Add a kit to start.':[pairs?`${pairs} ${pairs===1?'pair':'pairs'} at ${money(PAIR)}`:'',single?`1 kit at ${money(PRICE)}`:'',nc?`${nc} own-blend at ${money(CPRICE)}`+(sq?` + stevia ${money(sq*SWEET)}`:''):''].filter(Boolean).join(' + ')+(saving?` · you save ${money(saving)}`:'');
+const lines=['Hello Tove Studios,','',"I'd like to order:"];
+K.forEach(k=>{if(q[k.id])lines.push(`${q[k.id]} × ${k.name}`)});
+custom.forEach(c=>lines.push(`${c.qty} × Own blend kit, "${c.name}" ($${CPRICE+(c.sweet?SWEET:0)} each): ${c.bases.join(' and ')}, with ${c.bots.join(', ').toLowerCase()}${c.sweet?', plus stevia':''}`));
+if(!n)lines.push('(no kits chosen yet)');
+lines.push('',`Total: ${money(total)}`);
+[['Name','o-name'],['Contact','o-contact'],['Notes','o-notes']].forEach(([l,id])=>{const v=val(id);if(v)lines.push(`${l}: ${v}`)});
+$('#o-msg').textContent=lines.join('\n');
+saved.q=q;saved.custom=custom;save();
+};
+$('#orows').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const d=+b.dataset.d;
+if(b.dataset.k){q[b.dataset.k]=Math.max(0,Math.min(99,q[b.dataset.k]+d));renderOrder();return}
+const c=custom[+b.dataset.c];if(!c)return;c.qty=Math.min(99,c.qty+d);if(c.qty<=0)custom.splice(+b.dataset.c,1);renderRows();renderOrder()});
+
+/* build your own */
+const MAX={bases:2,bots:4};
+let pick={bases:['Earl Grey','Chamomile'],bots:['Rose','Lemongrass','Orange peel'],sweet:false};
+if(saved.pick)pick={bases:clean('bases',saved.pick.bases).slice(0,2),bots:clean('bots',saved.pick.bots).slice(0,4),sweet:!!saved.pick.sweet};
+let bq=1;
+const chip=(g,x)=>`<button type="button" class="chip" data-g="${g}" data-n="${x[0]}" aria-pressed="false"><i style="background:${x[1]}"></i>${x[0]}</button>`;
+$('#b-bases').innerHTML=ING.bases.map(x=>chip('bases',x)).join('');
+$('#b-bots').innerHTML=ING.bots.map(x=>chip('bots',x)).join('');
+const renderBuild=()=>{
+['bases','bots'].forEach(g=>{const full=g==='bots'&&pick[g].length>=MAX[g];document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(b=>{const on=pick[g].includes(b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=!on&&full});$('#b-'+g+'-n').textContent=g==='bases'?`${pick.bases.length} of up to 2`:`${pick.bots.length} of up to 4`});
+const name=val('b-name')||'Your blend';
+$('#b-strip').textContent=name;$('#b-title').textContent=name;
+$('#b-stevia').setAttribute('aria-pressed',!!pick.sweet);
+$('#b-ing').textContent=[...pick.bases,...pick.bots,...(pick.sweet?['Stevia']:[])].join(' · ')||'Choose your tea bases and botanicals.';
+const bs=ING.bases.filter(b=>pick.bases.includes(b[0])),cf=bs.filter(b=>b[2]);
+$('#b-cafp').hidden=!bs.length;
+$('#b-caf').textContent=!cf.length?'Caffeine-free':cf.length===bs.length?'Contains caffeine':`Caffeine from the ${cf[0][0]} only`;
+const hib=pick.bots.includes('Hibiscus');$('#b-note').hidden=!hib;$('#b-note').textContent=hib?'Hibiscus is not recommended during pregnancy.':'';
+const ok=pick.bases.length>0&&pick.bots.length>0;
+$('#b-add').disabled=!ok;$('#b-q').textContent=bq;
+$('#b-add').textContent=`Add to order · ${money(bq*(CPRICE+(pick.sweet?SWEET:0)))}`;
+if(!$('#b-hint').dataset.added)$('#b-hint').textContent=ok?'':!pick.bases.length?'Choose a tea base.':'Choose at least one botanical.';
+saved.pick=pick;save()};
+document.querySelector('.bctl').addEventListener('click',e=>{
+const c=e.target.closest('.chip');if(!c)return;delete $('#b-hint').dataset.added;
+if(c.dataset.start){const k=K.find(x=>x.id===c.dataset.start);pick=k?{bases:k.bases.filter(n=>okName.bases.includes(n)),bots:k.bots.slice(0,4)}:{bases:[],bots:[]};renderBuild();return}
+if(c.id==='b-stevia'){pick.sweet=!pick.sweet;renderBuild();return}
+const g=c.dataset.g,n=c.dataset.n,i=pick[g].indexOf(n);if(i>=0)pick[g].splice(i,1);else{if(g==='bases'&&pick.bases.length>=2)pick.bases.shift();if(pick[g].length<MAX[g])pick[g].push(n)}renderBuild()});
+document.querySelector('.bcard').addEventListener('click',e=>{
+const s=e.target.closest('[data-bq]');if(s){bq=Math.max(1,Math.min(99,bq+ +s.dataset.bq));renderBuild();return}
+if(e.target.closest('#b-add')){const name=val('b-name')||'Your own blend';custom.push({name,bases:[...pick.bases],bots:[...pick.bots],sweet:!!pick.sweet,qty:bq});renderRows();renderOrder();
+const h=$('#b-hint');h.dataset.added='1';h.innerHTML='';h.append(`Added ${bq} × ${name} to your order. `);const a=document.createElement('a');a.href='#kits';a.dataset.go='order';a.textContent='See your order';h.append(a);bq=1;renderBuild()}});
+$('#b-name').addEventListener('input',()=>{delete $('#b-hint').dataset.added;renderBuild()});
+renderBuild();
+
+/* enquiry forms */
+const forms={
+wedding:{msg:'w-msg',head:['Hello Tove Studios,','',"I'm planning a wedding order:"]},
+corporate:{msg:'c-msg',head:['Hello Tove Studios,','',"We'd like a quote for corporate tea kits:"]}
+};
+const renderForm=f=>{
+const cfg=forms[f.dataset.form];if(!cfg)return;
+const lines=[...cfg.head];const picks=[];
+f.querySelectorAll('input,select,textarea').forEach(el=>{
+if(el.type==='checkbox'){if(el.checked)picks.push(el.name);return}
+let v=el.value.trim();if(!v||v==='Not sure yet')return;
+if(el.type==='date'){const d=new Date(v+'T12:00');if(!isNaN(d))v=d.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}
+lines.push(`${el.name}: ${v}`)});
+if(picks.length)lines.splice(3,0,(f.dataset.form==='wedding'?'Interested in: ':'Also interested in: ')+picks.join(', '));
+$('#'+cfg.msg).textContent=lines.join('\n');
+};
+document.querySelectorAll('form[data-form]').forEach(f=>{
+f.addEventListener('input',e=>{const el=e.target;if(el.id){saved[el.id]=el.type==='checkbox'?el.checked:el.value;save()}f.dataset.form==='order'?renderOrder():renderForm(f)});
+f.addEventListener('change',()=>f.dataset.form==='order'?renderOrder():renderForm(f));
+if(f.dataset.form!=='order')renderForm(f)});
+renderOrder();
+
+/* copy */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+const pre=document.getElementById(b.dataset.copy);const label=b.textContent;
+try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}
+catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+setTimeout(()=>{b.textContent=label},2200)}));
+}
+</script>
+</body>
+</html>
