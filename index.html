@@ -312,6 +312,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <a class="mark" href="#kits" aria-label="Tove Studios, home"><span class="t">TOVE</span><span class="r"></span><span class="s">STUDIOS</span></a>
 <nav class="links" aria-label="Pages">
 <a href="#kits" data-p="kits">Tea kits</a>
+<a href="#custom" data-p="custom">Custom kit</a>
 <a href="#weddings" data-p="weddings">Weddings</a>
 <a href="#corporate" data-p="corporate">Corporate</a>
 </nav>
@@ -335,7 +336,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 </div>
 </div>
 <div class="prints" id="prints"></div>
-<p style="margin-top:32px;font-size:16px">Or <a href="#kits" data-go="build">build your own kit</a> for $30</p>
+<p style="margin-top:32px;font-size:16px">Or create a <a href="#custom">custom kit</a> for $30</p>
 </div>
 </div>
 
@@ -381,10 +382,14 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 </div>
 </div>
 
-<div class="band" id="build">
+</section>
+
+<!-- ============ CUSTOM KIT ============ -->
+<section class="page" data-page="custom" hidden>
+<div class="band hero" id="build">
 <div class="wrap">
 <div class="hero-top" style="margin-bottom:0">
-<div><h2>Build your own kit</h2><p class="lede">Make a kit that’s all yours, from our teas and botanicals.</p></div>
+<div><h1>Custom kit</h1><p class="lede">Choose your own teas and botanicals, and we’ll make it into a kit.</p></div>
 <div class="price"><div><div class="n">$30</div><div class="l nowrap">per custom kit</div></div></div>
 </div>
 <div class="bgrid">
@@ -403,13 +408,17 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <article class="rc solo bcard" style="border-top-color:#C9B48A">
 <div><h3 id="b-title">Your custom kit</h3><p class="in" id="b-ing" style="margin-top:8px"></p><p style="margin-top:12px" id="b-cafp"><span class="tag" id="b-caf"></span></p></div>
 <p class="nt" id="b-note" hidden></p>
-<div class="addrow"><div class="step"><button type="button" data-bq="-1" aria-label="One fewer">−</button><output id="b-q">1</output><button type="button" data-bq="1" aria-label="One more">+</button></div><button class="btn" type="button" id="b-add">Add my kit · $30</button></div>
+<div class="addrow"><div class="step"><button type="button" data-bq="-1" aria-label="One fewer">−</button><output id="b-q">1</output><button type="button" data-bq="1" aria-label="One more">+</button></div><button class="btn" type="button" id="b-add">Add custom kit · $30</button></div>
 <p class="small" id="b-hint" aria-live="polite" style="color:#5E574F"></p>
 </article>
 </div>
 </div>
 </div>
 
+</section>
+
+<!-- ============ ORDER (shared) ============ -->
+<section class="page" data-page="kits custom">
 <div class="band order" id="order">
 <div class="wrap">
 <h2>Order</h2>
@@ -434,6 +443,9 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 </div>
 </div>
 
+</section>
+
+<section class="page" data-page="kits">
 <div class="band" style="padding-bottom:0">
 <div class="wrap">
 <h2>At the market</h2>
@@ -650,7 +662,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <a class="mark" href="#kits" aria-label="Tove Studios, home"><span class="t">TOVE</span><span class="r"></span><span class="s">STUDIOS</span></a>
 <p style="margin-top:16px">Blend-your-own tea kits, made in Toronto. All our teas and botanicals are organic. Thank you for supporting a small business.</p>
 </div>
-<div><h3>Shop</h3><ul><li><a href="#kits">Tea kits</a></li><li><a href="#weddings">Weddings &amp; bridal</a></li><li><a href="#corporate">Corporate gifts</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="#kits">Tea kits</a></li><li><a href="#custom">Custom kit</a></li><li><a href="#weddings">Weddings &amp; bridal</a></li><li><a href="#corporate">Corporate gifts</a></li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="mailto:tovestudios.tea@gmail.com">tovestudios.tea@gmail.com</a></li><li>Toronto, Ontario</li></ul></div>
 <div><h3>Find us</h3><ul><li>At markets around Toronto</li></ul></div>
 </div>
@@ -691,8 +703,8 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go
 mark()}
 
 /* routing */
-const P=['kits','weddings','corporate'];
-const route=()=>{let h=location.hash.slice(1);if(!P.includes(h))h='kits';document.querySelectorAll('.page').forEach(p=>{p.hidden=p.dataset.page!==h});document.querySelectorAll('.links a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const P=['kits','custom','weddings','corporate'];
+const route=()=>{let h=location.hash.slice(1);if(!P.includes(h))h='kits';document.querySelectorAll('.page').forEach(p=>{p.hidden=!p.dataset.page.split(' ').includes(h)});document.querySelectorAll('.links a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 route();
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const t=document.getElementById(g.dataset.go);if(t){e.preventDefault();if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
@@ -703,15 +715,15 @@ const save=()=>{try{localStorage.setItem('tove-site',JSON.stringify(saved))}catc
 document.querySelectorAll('form input,form select,form textarea').forEach(el=>{if(!(el.id in saved))return;if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]});
 
 /* order builder */
-const q={arise:1,eden:1,honey:0};
+const q={arise:0,eden:0,honey:0};
 if(saved.q)Object.keys(q).forEach(k=>{const v=+saved.q[k];if(v>=0&&v<100)q[k]=v});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const ING={bases:[['Assam black tea','#7A3F24',1,'Boiling · 3–5 min'],['Earl Grey','#4E3B2E',1,'Boiling · 3–4 min'],['Jasmine green tea','#9AA36A',1,'75–80°C · 2–3 min'],['Chamomile','#E5C35E',0,'Boiling · 5–7 min'],['Rooibos','#A8452E',0,'Boiling · 5–8 min']],bots:[['Cinnamon','#9B5B34'],['Elderberry','#4B2E4F'],['Ginger','#D9C08A'],['Hibiscus','#A3324A'],['Lavandin','#9C8DB8'],['Lemon peel','#E8D35A'],['Lemongrass','#A9B07A'],['Orange peel','#D98A3E'],['Peppermint','#6E9E7A'],['Raspberry','#C0485E'],['Rose','#D8909C'],['Spearmint','#8DB596'],['Turmeric','#D9A21E']]};
 const okName={bases:ING.bases.map(x=>x[0]),bots:ING.bots.map(x=>x[0])};
 const clean=(g,a)=>Array.isArray(a)?a.filter(n=>okName[g].includes(n)):[];
-let custom=Array.isArray(saved.custom)?saved.custom.filter(c=>c&&+c.qty>0).map(c=>({name:String(c.name||'Your own blend').slice(0,24),bases:clean('bases',c.bases),bots:clean('bots',c.bots),qty:Math.min(99,+c.qty),sweet:!!c.sweet})):[];
+let custom=Array.isArray(saved.custom)?saved.custom.filter(c=>c&&+c.qty>0).map(c=>({name:String(c.name||'').slice(0,24),bases:clean('bases',c.bases),bots:clean('bots',c.bots),qty:Math.min(99,+c.qty),sweet:!!c.sweet})):[];
 const kitRow=k=>`<div class="orow2"><img src="${k.img}" alt="" style="object-position:${k.pos}"><div><i>${k.name}</i><span class="small">${k.bases.join(' and ')}</span></div><div class="step"><button type="button" data-k="${k.id}" data-d="-1" aria-label="One fewer ${k.name}">−</button><output id="q-${k.id}">0</output><button type="button" data-k="${k.id}" data-d="1" aria-label="One more ${k.name}">+</button></div></div>`;
-const customRow=(c,i)=>`<div class="orow2"><div class="cbx" aria-hidden="true"></div><div><i>${esc(c.name)}</i><span class="small">Own blend · ${esc(c.bases.join(' and '))}, with ${esc(c.bots.join(', ').toLowerCase())}${c.sweet?', plus stevia':''}</span></div><div class="step"><button type="button" data-c="${i}" data-d="-1" aria-label="One fewer ${esc(c.name)}">−</button><output>${c.qty}</output><button type="button" data-c="${i}" data-d="1" aria-label="One more ${esc(c.name)}">+</button></div></div>`;
+const customRow=(c,i)=>`<div class="orow2"><div class="cbx" aria-hidden="true"></div><div><i>${esc(c.name||'Custom kit')}</i><span class="small">Custom kit · ${esc(c.bases.join(' and '))}, with ${esc(c.bots.join(', ').toLowerCase())}${c.sweet?', plus stevia':''}</span></div><div class="step"><button type="button" data-c="${i}" data-d="-1" aria-label="One fewer ${esc(c.name)}">−</button><output>${c.qty}</output><button type="button" data-c="${i}" data-d="1" aria-label="One more ${esc(c.name)}">+</button></div></div>`;
 const renderRows=()=>{$('#orows').innerHTML=K.map(kitRow).join('')+custom.map(customRow).join('')};
 renderRows();
 const money=n=>'$'+n;
@@ -721,10 +733,10 @@ let ns=0,nc=0;K.forEach(k=>{$('#q-'+k.id).textContent=q[k.id];ns+=q[k.id]});cust
 const pairs=Math.floor(ns/2),single=ns%2,std=pairs*PAIR+single*PRICE,sq=custom.reduce((t,c)=>t+(c.sweet?c.qty:0),0),total=std+nc*CPRICE+sq*SWEET,saving=ns*PRICE-std;
 $('#o-count').textContent=n===1?'1 kit':n+' kits';
 $('#o-total').textContent=money(total);
-$('#o-break').textContent=n===0?'Add a kit to start.':[pairs?`${pairs} ${pairs===1?'pair':'pairs'} at ${money(PAIR)}`:'',single?`1 kit at ${money(PRICE)}`:'',nc?`${nc} own-blend at ${money(CPRICE)}`+(sq?` + stevia ${money(sq*SWEET)}`:''):''].filter(Boolean).join(' + ')+(saving?` · you save ${money(saving)}`:'');
+$('#o-break').textContent=n===0?'Add a kit to start.':[pairs?`${pairs} ${pairs===1?'pair':'pairs'} at ${money(PAIR)}`:'',single?`1 kit at ${money(PRICE)}`:'',nc?`${nc} custom at ${money(CPRICE)}`+(sq?` + stevia ${money(sq*SWEET)}`:''):''].filter(Boolean).join(' + ')+(saving?` · you save ${money(saving)}`:'');
 const lines=['Hello Tove Studios,','',"I'd like to order:"];
 K.forEach(k=>{if(q[k.id])lines.push(`${q[k.id]} × ${k.name}`)});
-custom.forEach(c=>lines.push(`${c.qty} × Own blend kit, "${c.name}" ($${CPRICE+(c.sweet?SWEET:0)} each): ${c.bases.join(' and ')}, with ${c.bots.join(', ').toLowerCase()}${c.sweet?', plus stevia':''}`));
+custom.forEach(c=>lines.push(`${c.qty} × Custom kit${c.name?` "${c.name}"`:''} ($${CPRICE+(c.sweet?SWEET:0)} each): ${c.bases.join(' and ')}, with ${c.bots.join(', ').toLowerCase()}${c.sweet?', plus stevia':''}`));
 if(!n)lines.push('(no kits chosen yet)');
 lines.push('',`Total: ${money(total)}`);
 [['Name','o-name'],['Contact','o-contact'],['Notes','o-notes']].forEach(([l,id])=>{const v=val(id);if(v)lines.push(`${l}: ${v}`)});
@@ -755,7 +767,7 @@ $('#b-caf').textContent=!cf.length?'Caffeine-free':cf.length===bs.length?'Contai
 const hib=pick.bots.includes('Hibiscus');$('#b-note').hidden=!hib;$('#b-note').textContent=hib?'Hibiscus is not recommended during pregnancy.':'';
 const ok=pick.bases.length>0&&pick.bots.length>0;
 $('#b-add').disabled=!ok;$('#b-q').textContent=bq;
-$('#b-add').textContent=`Add my kit · ${money(bq*(CPRICE+(pick.sweet?SWEET:0)))}`;
+$('#b-add').textContent=`Add custom kit · ${money(bq*(CPRICE+(pick.sweet?SWEET:0)))}`;
 if(!$('#b-hint').dataset.added)$('#b-hint').textContent=ok?'':!pick.bases.length?'Choose a tea base.':'Choose at least one botanical.';
 saved.pick=pick;save()};
 document.querySelector('.bctl').addEventListener('click',e=>{
@@ -765,8 +777,8 @@ if(c.id==='b-stevia'){pick.sweet=!pick.sweet;renderBuild();return}
 const g=c.dataset.g,n=c.dataset.n,i=pick[g].indexOf(n);if(i>=0)pick[g].splice(i,1);else{if(g==='bases'&&pick.bases.length>=2)pick.bases.shift();if(pick[g].length<MAX[g])pick[g].push(n)}renderBuild()});
 document.querySelector('.bcard').addEventListener('click',e=>{
 const s=e.target.closest('[data-bq]');if(s){bq=Math.max(1,Math.min(99,bq+ +s.dataset.bq));renderBuild();return}
-if(e.target.closest('#b-add')){const name=val('b-name')||'Your own blend';custom.push({name,bases:[...pick.bases],bots:[...pick.bots],sweet:!!pick.sweet,qty:bq});renderRows();renderOrder();
-const h=$('#b-hint');h.dataset.added='1';h.innerHTML='';h.append(`Added ${bq} × ${name} to your order. `);const a=document.createElement('a');a.href='#kits';a.dataset.go='order';a.textContent='See your order';h.append(a);bq=1;renderBuild()}});
+if(e.target.closest('#b-add')){const name=val('b-name');custom.push({name,bases:[...pick.bases],bots:[...pick.bots],sweet:!!pick.sweet,qty:bq});renderRows();renderOrder();
+const h=$('#b-hint');h.dataset.added='1';h.innerHTML='';h.append(`Added ${bq} × ${name||'custom kit'} to your order. `);const a=document.createElement('a');a.href='#custom';a.dataset.go='order';a.textContent='See your order';h.append(a);bq=1;renderBuild()}});
 $('#b-name').addEventListener('input',()=>{delete $('#b-hint').dataset.added;renderBuild()});
 renderBuild();
 
