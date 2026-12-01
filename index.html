@@ -281,6 +281,8 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 .grp{margin-bottom:28px}
 .grp .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
 .grp .hd b{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:22px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);font:400 14px/1 Jost,sans-serif;font-style:normal;margin-right:12px;vertical-align:4px}
+.lab3{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:22px;display:block;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink);font:300 16px Jost,sans-serif;cursor:pointer}
 .chip i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -333,7 +335,7 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 </div>
 </div>
 <div class="prints" id="prints"></div>
-<p style="margin-top:32px;font-size:16px">Or <a href="#kits" data-go="build">build your own kit</a></p>
+<p style="margin-top:32px;font-size:16px">Or <a href="#kits" data-go="build">build your own kit</a> for $30</p>
 </div>
 </div>
 
@@ -382,8 +384,8 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 <div class="band" id="build">
 <div class="wrap">
 <div class="hero-top" style="margin-bottom:0">
-<div><h2>Build your own kit</h2><p class="lede">Pick one or two teas and up to four botanicals, then name it.</p></div>
-<div class="price"><div><div class="n">$30</div><div class="l">per kit</div></div></div>
+<div><h2>Build your own kit</h2><p class="lede">Make a kit that’s all yours, from our teas and botanicals.</p></div>
+<div class="price"><div><div class="n">$30</div><div class="l nowrap">per custom kit</div></div></div>
 </div>
 <div class="bgrid">
 <div class="bbox">
@@ -393,15 +395,15 @@ td i{font-family:"Bodoni Moda",serif;font-size:20px}
 </div>
 </div>
 <div class="bctl">
-<div class="grp"><div class="hd"><b>Tea bases</b><span class="small" id="b-bases-n"></span></div><div class="chips" id="b-bases"></div></div>
-<div class="grp"><div class="hd"><b>Botanicals</b><span class="small" id="b-bots-n"></span></div><div class="chips" id="b-bots"></div></div>
-<div class="grp"><div class="hd"><b>To sweeten</b><span class="small">optional</span></div><div class="chips"><button type="button" class="chip" id="b-stevia" aria-pressed="false"><i style="background:#A7C27D"></i>Stevia leaf<small>+$2</small></button></div></div>
-<form class="grp" data-form="build" onsubmit="return false"><label>Name your kit<input id="b-name" name="Kit name" maxlength="24" placeholder="e.g. Slow Sunday"></label></form>
+<div class="grp"><div class="hd"><b><span class="num">1</span>Choose your tea</b><span class="small" id="b-bases-n"></span></div><div class="chips" id="b-bases"></div></div>
+<div class="grp"><div class="hd"><b><span class="num">2</span>Add botanicals</b><span class="small" id="b-bots-n"></span></div><div class="chips" id="b-bots"></div></div>
+<div class="grp"><div class="hd"><b><span class="num">+</span>Sweeten it</b><span class="small">optional</span></div><div class="chips"><button type="button" class="chip" id="b-stevia" aria-pressed="false"><i style="background:#A7C27D"></i>Stevia leaf<small>+$2</small></button></div></div>
+<form class="grp" data-form="build" onsubmit="return false"><label><span class="lab3"><span class="num">3</span>Name your kit</span><input id="b-name" name="Kit name" maxlength="24" placeholder="e.g. Slow Sunday"></label></form>
 </div>
 <article class="rc solo bcard" style="border-top-color:#C9B48A">
-<div><h3 id="b-title">Your blend</h3><p class="in" id="b-ing" style="margin-top:8px"></p><p style="margin-top:12px" id="b-cafp"><span class="tag" id="b-caf"></span></p></div>
+<div><h3 id="b-title">Your custom kit</h3><p class="in" id="b-ing" style="margin-top:8px"></p><p style="margin-top:12px" id="b-cafp"><span class="tag" id="b-caf"></span></p></div>
 <p class="nt" id="b-note" hidden></p>
-<div class="addrow"><div class="step"><button type="button" data-bq="-1" aria-label="One fewer">−</button><output id="b-q">1</output><button type="button" data-bq="1" aria-label="One more">+</button></div><button class="btn" type="button" id="b-add">Add to order · $30</button></div>
+<div class="addrow"><div class="step"><button type="button" data-bq="-1" aria-label="One fewer">−</button><output id="b-q">1</output><button type="button" data-bq="1" aria-label="One more">+</button></div><button class="btn" type="button" id="b-add">Add my kit · $30</button></div>
 <p class="small" id="b-hint" aria-live="polite" style="color:#5E574F"></p>
 </article>
 </div>
@@ -744,7 +746,7 @@ $('#b-bots').innerHTML=ING.bots.map(x=>chip('bots',x)).join('');
 const renderBuild=()=>{
 ['bases','bots'].forEach(g=>{const full=g==='bots'&&pick[g].length>=MAX[g];document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(b=>{const on=pick[g].includes(b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=!on&&full});$('#b-'+g+'-n').textContent=g==='bases'?`${pick.bases.length} of up to 2`:`${pick.bots.length} of up to 4`});
 const name=val('b-name')||'Your blend';
-$('#b-strip').textContent=name;$('#b-title').textContent=name;
+$('#b-strip').textContent=name;$('#b-title').textContent=val('b-name')||'Your custom kit';
 $('#b-stevia').setAttribute('aria-pressed',!!pick.sweet);
 $('#b-ing').textContent=[...pick.bases,...pick.bots,...(pick.sweet?['Stevia']:[])].join(' · ')||'Choose your tea bases and botanicals.';
 const bs=ING.bases.filter(b=>pick.bases.includes(b[0])),cf=bs.filter(b=>b[2]);
@@ -753,7 +755,7 @@ $('#b-caf').textContent=!cf.length?'Caffeine-free':cf.length===bs.length?'Contai
 const hib=pick.bots.includes('Hibiscus');$('#b-note').hidden=!hib;$('#b-note').textContent=hib?'Hibiscus is not recommended during pregnancy.':'';
 const ok=pick.bases.length>0&&pick.bots.length>0;
 $('#b-add').disabled=!ok;$('#b-q').textContent=bq;
-$('#b-add').textContent=`Add to order · ${money(bq*(CPRICE+(pick.sweet?SWEET:0)))}`;
+$('#b-add').textContent=`Add my kit · ${money(bq*(CPRICE+(pick.sweet?SWEET:0)))}`;
 if(!$('#b-hint').dataset.added)$('#b-hint').textContent=ok?'':!pick.bases.length?'Choose a tea base.':'Choose at least one botanical.';
 saved.pick=pick;save()};
 document.querySelector('.bctl').addEventListener('click',e=>{
